@@ -117,6 +117,12 @@ class BustCacheLatteExtensionTest extends TestCase
             ],
             $code,
         );
+        // FC with unreleased Latte (dev-master), which prints values through convertTrusted()
+        $code = Strings::replace(
+            $code,
+            '~\(LR\\\\Helpers::convertTrusted\(\$ʟ_val = (.+?), \'[\w/]+\'\) \?\? (LR\\\\\w+::\w+)\(\$ʟ_val\)\)~',
+            '$2($1)',
+        );
         $code = Strings::replace($code, '~(?:pos|line) (\d+):\d+~', 'line $1');
 
         return Strings::replace($code, '~^\s*(echo.*)~m', '$1');
